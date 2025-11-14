@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ionic or Molecular Compound? | MZJ Chemistry Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #4b2e83; /* UiTM-ish purple */
+      color: white;
+      padding: 1rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 0.2rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 1.5rem auto;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .input-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.5rem 0.7rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 0.55rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      background: #4b2e83;
+      color: white;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .result-card {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      border-left: 6px solid #4b2e83;
+      background: #f0ecff;
+    }
+
+    .result-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+    }
+
+    .result-type {
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .type-ionic {
+      color: #c0392b;
+    }
+
+    .type-molecular {
+      color: #16a085;
+    }
+
+    .rules {
+      margin-top: 1.5rem;
+    }
+
+    .rules h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .rules ul {
+      margin-top: 0.2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 0.5rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f3f3f3;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 1rem 0 1.5rem;
+      color: #777;
+    }
+
+    .examples {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .examples span {
+      display: inline-block;
+      background: #f7f7ff;
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+      margin: 0.1rem;
+      border: 1px solid #ddd;
+      cursor: pointer;
+    }
+
+    .examples span:hover {
+      background: #ececff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Ionic or Molecular Compound?</h1>
+    <p>MZJ Chemistry Helper – Decide quickly using simple rules.</p>
+  </header>
+
+  <main class="container">
+    <p>
+      Type a chemical formula (for example: <strong>NaCl</strong>, 
+      <strong>CO₂</strong>, <strong>NH₄NO₃</strong>) and this page will give
+      a simple prediction: <strong>ionic</strong> or <strong>molecular</strong>
+      (covalent) using basic chemistry rules.
+    </p>
+
+    <div class="examples">
+      Try: 
+      <span data-example="NaCl">NaCl</span>
+      <span data-example="MgCl2">MgCl₂</span>
+      <span data-example="CO2">CO₂</span>
+      <span data-example="NH4NO3">NH₄NO₃</span>
+      <span data-example="H2O">H₂O</span>
+    </div>
+
+    <div class="input-section">
+      <label for="formula">Chemical formula:</label>
+      <input type="text" id="formula" placeholder="e.g. NaCl, CO2, NH4NO3" />
+      <button id="classifyBtn">Classify</button>
+    </div>
+
+    <div id="result" class="result-card" style="display:none;">
+      <div class="result-title">Result</div>
+      <div id="resultType"></div>
+      <p id="resultExplanation"></p>
+    </div>
+
+    <section class="rules">
+      <h2>Quick Rules</h2>
+      <ul>
+        <li><strong>Ionic compounds</strong> are usually formed between
+          a <strong>metal</strong> and a <strong>non-metal</strong>, or when a
+          <strong>polyatomic ion</strong> is present (e.g. NH₄⁺, NO₃⁻, SO₄²⁻).</li>
+        <li><strong>Molecular (covalent) compounds</strong> are usually formed
+          between <strong>non-metal + non-metal</strong>.</li>
+        <li>Look at the <strong>first element</strong> in the formula:
+          <ul>
+            <li>If it is a <strong>metal</strong> → usually <strong>ionic</strong>.</li>
+            <li>If it is <strong>NH₄</strong> (ammonium) → <strong>ionic</strong>.</li>
+            <li>If it is a <strong>non-metal</strong> → usually
+              <strong>molecular</strong> (except some acids and special cases).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>Comparison Table</h2>
+      <table>
+        <tr>
+          <th>Property</th>
+          <th>Ionic Compounds</th>
+          <th>Molecular Compounds</th>
+        </tr>
+        <tr>
+          <td>Type of particles</td>
+          <td>Positive &amp; negative ions</td>
+          <td>Neutral molecules</td>
+        </tr>
+        <tr>
+          <td>Elements involved</td>
+          <td>Metal + non-metal / polyatomic ions</td>
+          <td>Non-metal + non-metal</td>
+        </tr>
+        <tr>
+          <td>Melting/boiling point</td>
+          <td>Usually high</td>
+          <td>Usually low to moderate</td>
+        </tr>
+        <tr>
+          <td>Conductivity in solution</td>
+          <td>Conducts (ions present)</td>
+          <td>Usually non-conducting</td>
+        </tr>
+        <tr>
+          <td>Example</td>
+          <td>NaCl, MgO, NH₄NO₃</td>
+          <td>H₂O, CO₂, NH₃</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> MZJ Chemistry Helper – Ionic vs Molecular.
+  </footer>
+
+  <script>
+    // Simple list of metals (not complete, but good for teaching use)
+    const metals = [
+      "Li","Na","K","Rb","Cs","Fr",
+      "Be","Mg","Ca","Sr","Ba","Ra",
+      "Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn",
+      "Y","Zr","Nb","Mo","Tc","Ru","Rh","Pd","Ag","Cd",
+      "Hf","Ta","W","Re","Os","Ir","Pt","Au","Hg",
+      "Al","Ga","In","Tl","Sn","Pb","Bi"
+    ];
+
+    function classifyCompound(formula) {
+      const cleaned = formula.trim();
+
+      if (!cleaned) {
+        return {
+          type: "",
+          explanation: "Please enter a chemical formula."
+        };
+      }
+
+      // Handle ammonium compounds starting with NH4
+      if (cleaned.startsWith("NH4")) {
+        return {
+          type: "ionic",
+          explanation:
+            cleaned +
+            " starts with NH₄ (ammonium), a polyatomic cation. " +
+            "Compounds containing NH₄⁺ with an anion are classified as ionic."
+        };
+      }
+
+      // Match the first element symbol: capital letter + optional lowercase letter
+      const firstMatch = cleaned.match(/^[A-Z][a-z]?/);
+      if (!firstMatch) {
+        return {
+          type: "",
+          explanation: "Could not identify the first element in the formula."
+        };
+      }
+
+      const firstElement = firstMatch[0];
+
+      if (metals.includes(firstElement)) {
+        return {
+          type: "ionic",
+          explanation:
+            "The first element is " + firstElement +
+            ", which is a metal. A metal combined with a non-metal or polyatomic ion " +
+            "is usually classified as an ionic compound."
+        };
+      } else {
+        return {
+          type: "molecular",
+          explanation:
+            "The first element is " + firstElement +
+            ", which is a non-metal. Non-metal + non-metal is usually classified " +
+            "as a molecular (covalent) compound."
+        };
+      }
+    }
+
+    const formulaInput = document.getElementById("formula");
+    const classifyBtn = document.getElementById("classifyBtn");
+    const resultDiv = document.getElementById("result");
+    const resultTypeDiv = document.getElementById("resultType");
+    const resultExplanationP = document.getElementById("resultExplanation");
+
+    classifyBtn.addEventListener("click", () => {
+      const formula = formulaInput.value;
+      const result = classifyCompound(formula);
+
+      if (!result.type) {
+        resultTypeDiv.innerHTML = "";
+      } else {
+        const typeText = result.type.toUpperCase();
+        const typeClass = result.type === "ionic" ? "type-ionic" : "type-molecular";
+        resultTypeDiv.innerHTML =
+          'This compound is predicted to be: ' +
+          '<span class="result-type ' + typeClass + '">' + typeText + '</span>';
+      }
+
+      resultExplanationP.textContent = result.explanation;
+      resultDiv.style.display = "block";
+    });
+
+    // Allow pressing Enter in the input
+    formulaInput.addEventListener("keyup", (e) => {
+      if (e.key === "Enter") {
+        classifyBtn.click();
+      }
+    });
+
+    // Example chips click
+    document.querySelectorAll(".examples span").forEach(span => {
+      span.addEventListener("click", () => {
+        formulaInput.value = span.getAttribute("data-example");
+        classifyBtn.click();
+        formulaInput.focus();
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
